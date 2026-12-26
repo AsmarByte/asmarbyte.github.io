@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1500 900" preserveAspectRatio="none">
+<defs>
+ <filter id="relief" x="-30%" y="-40%" width="160%" height="180%" color-interpolation-filters="sRGB">
+  <feGaussianBlur in="SourceAlpha" stdDeviation="17" result="blur"/>
+  <feOffset dy="10" dx="-4" result="off"/><feFlood flood-color="#9792ba" flood-opacity=".29"/><feComposite in2="off" operator="in" result="shadow"/>
+  <feGaussianBlur stdDeviation="2.8" in="SourceAlpha"/><feOffset dy="2" dx="-1"/><feFlood flood-color="#8580a5" flood-opacity=".24"/><feComposite in2="off" operator="in" result="edge"/>
+  <feMerge><feMergeNode in="shadow"/><feMergeNode in="edge"/><feMergeNode in="SourceGraphic"/></feMerge>
+ </filter>
+ <linearGradient id="paper" x2=".6" y2="1"><stop stop-color="#fff"/><stop stop-color="#f5f4fc" offset=".55"/><stop stop-color="#ebe9f6" offset="1"/></linearGradient>
+ <linearGradient id="fold" x2=".28" y2="1"><stop stop-color="#f6f4fc"/><stop stop-color="#e7e5f3" offset="1"/></linearGradient>
+</defs>
+<g filter="url(#relief)" fill="url(#paper)" stroke="white" stroke-opacity=".6" stroke-width="1.2">
+<path d="M-100-80H520C582 5 477 82 567 148C634 197 598 252 553 282C488 327 461 282 435 210C399 115 396 20 350 56C307 89 343 139 263 171C190 201 171 243 138 320C110 384 92 464 37 446C-27 423 50 347-47 312L-100 290Z"/>
+<path d="M-80-50H342C264 43 151 28 100 138C55 235-47 179-80 119Z" fill="url(#fold)"/>
+<path d="M-90 394C43 414 10 566 105 604C149 622 174 586 135 530C88 462 172 420 225 502C277 582 227 648 305 683C398 725 413 660 514 699C571 721 556 785 448 826C378 852 310 914 321 990L-100 990Z"/>
+<path d="M170 983C190 855 105 781 117 733C136 666 215 710 230 765C255 859 338 825 384 894L411 983Z" fill="url(#fold)"/>
+<path d="M349 267C305 289 275 344 294 398C323 483 421 455 490 479C545 499 520 580 603 584C682 589 645 450 619 423C567 370 512 413 471 372C412 312 413 236 349 267Z"/>
+<path d="M384-116C467 78 716 14 762 105C789 158 753 219 777 275C818 373 926 365 951 265C969 194 892 138 947 55C990-11 1118 23 1084-116Z"/>
+<path d="M1128-84C1246 66 1058 139 1189 280C1266 363 1183 456 1137 496C1052 570 1014 488 947 554C893 605 1000 661 1142 573C1257 502 1212 654 1294 711C1365 760 1419 653 1540 706L1617-90Z"/>
+<path d="M1078-52C1186 10 1216 127 1275 154C1344 185 1347 82 1442 83C1501 84 1504 180 1580 189L1584-57Z"/>
+<path d="M1392 259C1313 227 1294 336 1301 385C1310 443 1315 527 1367 560C1391 575 1411 564 1412 512C1413 430 1448 364 1480 340C1513 316 1436 277 1392 259Z" fill="url(#fold)"/>
+<path d="M1041 991C978 901 1065 846 1150 828C1258 805 1217 723 1309 749C1445 787 1421 711 1565 749L1580 978Z"/>
+</g>
+</svg>
