@@ -31,14 +31,14 @@ const projects=[
   story:'I designed the gateway to check permissions before an agent acts, then inspect its response before returning it. I integrated NVIDIA NeMo Guardrails to apply policy to agent behavior. The role examples on this page use fictional records.',
   takeaway:'The team’s demo build passed 106 tests. My work centered on role permissions, policy enforcement and inspecting what entered and left the assistant.',
   demo:'Illustrative permission check',question:'Who’s asking the assistant?',choices:['Student','Instructor','Admin']},
- {title:'Digital V3',type:'Digital forensics',bg:'#161525',dark:true,repo:'Digital_V3',
+ {title:'Digital V3',type:'Digital forensics',bg:'#0c1426',dark:true,repo:'Digital_V3',
   brief:'I built a prototype for tracking digital evidence. It records each handoff and gives reviewers a way to check whether the file has changed.',
   tech:'Python, Flask, SQLAlchemy, JWT',
   focus:'How can reviewers follow an evidence file from intake to handoff?',
   story:'I combined file hashing, metadata review, permission checks and audit records. The prototype connects each action to the file and the person responsible for it.',
   takeaway:'The result is an educational chain-of-custody workflow. This walkthrough uses a fictional file and does not collect or upload any data.',
   demo:'Sample chain of custody',question:'Evidence record',choices:['Intake','Review','Handoff']},
- {title:'VANET Defense',type:'Published research',bg:'#e4e6fb',dark:false,repo:'vanet-ddos-defense-lab',doi:'https://doi.org/10.1109/NILES68063.2025.11231899',
+ {title:'VANET Defense',type:'Published research',bg:'#e5e4fa',dark:false,repo:'vanet-ddos-defense-lab',doi:'https://doi.org/10.1109/NILES68063.2025.11231899',
   brief:'My co-authors and I tested how connected vehicles could keep exchanging messages when a surge of malicious traffic disrupted the network.',
   tech:'C++, SUMO, ns-3, TraCI',
   focus:'What happens to vehicle communication when one route becomes overloaded?',
@@ -62,10 +62,10 @@ function example(i,n){
  return '<svg class="road" viewBox="0 0 416 120" aria-hidden="true"><g stroke="#c4c1de" stroke-width="26" fill="none"><path style="stroke-width:24" d="M24 81H391M94 81Q109 81 116 63L129 37Q137 20 154 20H261Q277 20 286 36L300 64Q308 81 322 81"/></g><path d="'+route+'" stroke="'+(n===1?'#c44060':'#6947d9')+'" class="signals" style="stroke-width:5"/><g fill="#2e2354">'+[24,391].map(x=>'<circle cx="'+x+'" cy="81" r="10"/>').join('')+'</g><g fill="#ea5879">'+(n?[160,194,228,262].map(x=>'<rect x="'+x+'" y="72" width="26" height="18" rx="5"/>').join(''):'')+'</g></svg>'+row('Route',['Direct','Disrupted','Alternate'][n])+'<p class="note">'+['Messages travel directly between the two vehicles.','Heavy traffic interrupts the direct route. Messages can be delayed or lost.','An alternate route carries the messages around the congested segment.'][n]+'</p>'
 }
 const visuals=[
-  [['soc-dashboard','Wazuh dashboards','Wazuh event counts, alerts and compliance dashboard'],['soc-flow','SOC lab architecture','Wazuh lab architecture from the CORELIA internship']],
-  [['gateway','AI Security Gateway · Concept illustration','A shield between an incoming request and an AI model']],
-  [['forensics','Digital V3 · Concept illustration','A fingerprint and a chain of custody on an evidence folder']],
-  [['vanet-chart','Vehicle trust scores','Results of the VANET trust scoring experiment'],['vanet-simulation','SUMO simulation','Roads and alternate vehicle routes in the SUMO simulation']]
+  [['soc-dashboard.png','Wazuh dashboards','Wazuh event counts, alerts and compliance dashboard'],['soc-flow.png','SOC lab architecture','Wazuh lab architecture from the CORELIA internship']],
+  [['gateway.png?v=3','AI Security Gateway · LMS mockup','NeMo Guardrails blocks a student’s request to see other students’ grades']],
+  [['digital-v3.webp','Digital V3 · Evidence upload','The CipherChain form for registering digital evidence in a case']],
+  [['vanet-sumo.webp','SUMO simulation','Vehicle routes E12, E13 and E15 in the VANET simulation'],['vanet-chart.png','Vehicle trust scores','Results of the VANET trust scoring experiment']]
 ];
 const dialog=$('dialog'),gallery=$('#gallery');
 function demoMarkup(p,i){
@@ -90,7 +90,7 @@ function zoom(i){
   const media=visuals[i],photo=$('img',gallery),controls=$('.switch-image',gallery);
   function view(n){
     const [name,caption,alt]=media[n];
-    photo.src=''+name+'.png';photo.alt=alt;
+    photo.src=''+name;photo.alt=alt;
     photo.parentElement.href=photo.src;
     $('#image-title').textContent=caption;
     $$('button',controls).forEach((b,k)=>b.setAttribute('aria-pressed',n===k));
@@ -107,8 +107,8 @@ function zoom(i){
 }
 function picture(i){
   const [name,title,alt]=visuals[i][0];
-  const img='<img src="'+name+'.png" loading="lazy" decoding="async" alt="'+alt+'">';
-  const frame=i===0||i===3?'<span class="screen"><span class="chrome" aria-hidden="true"><i></i><i></i><i></i></span>'+img+'</span>':img;
+  const img='<img src="'+name+'" loading="lazy" decoding="async" alt="'+alt+'">';
+  const frame=i!==1?'<span class="screen"><span class="chrome" aria-hidden="true"><i></i><i></i><i></i></span><span class="capture">'+img+'</span></span>':img;
   return '<button class="project-photo photo-'+i+'" aria-label="Enlarge '+title+'" aria-haspopup="dialog">'+
     frame+'<span class="magnify" aria-hidden="true">'+icon('expand')+'</span></button>'
 }
@@ -133,17 +133,13 @@ const catalog=[
  ['IPv4 subnet calculator','Computer organization','An 8085 assembly project that calculates network and broadcast addresses and checks if two hosts share a subnet.',''],
  ['Segmented VMware lab','Infrastructure','I deployed VMware ESXi across two servers and built a network with 20 VLANs, routing, DNS and DHCP.',''],
  ['SUITS','Web application','A menswear rental workflow with reservation tracking and QR codes for order collection.',''],
- ['SecureShop','Project management','A project plan for an e-commerce platform, including order tracking, payment and fraud detection.',''],
- ['WebSec-Project','Coursework fork','PHP coursework forked from Mohamed-3Amrr.','WebSec-Project'],
- ['websec','Coursework fork','A university PHP repository forked from sutengtech.','websec'],
- ['Cypher-Rat-v5','Archived fork','Archived third-party repository.',''],
- ['Cypher-Rat-v3.5-Update-7-24','Archived fork','Archived third-party repository.','']
+ ['SecureShop','Project management','A project plan for an e-commerce platform, including order tracking, payment and fraud detection.','']
 ];
-const categories=['All projects','GitHub','Beyond GitHub','Forks'];
+const categories=['All projects','GitHub','Beyond GitHub'];
 let filter=0,expanded=false;
 $('.filters').innerHTML=categories.map((name,i)=>'<button aria-pressed="'+(i===0)+'">'+name+'</button>').join('');
 function renderCatalog(){
- const items=catalog.filter((x,i)=>[i<16,i<9,i>=9&&i<16,i>=16][filter]);
+ const items=catalog.filter(([, , , repo])=>filter===0||Boolean(repo)===(filter===1));
  const many=filter===0&&items.length>6;
  $('#repo-list').innerHTML=items.slice(0,many&&!expanded?6:items.length).map(([name,tag,desc,slug,details])=>'<article class="repo"><div><h3>'+name+'</h3><small>'+tag+'</small></div><p>'+desc+'</p>'+(slug?out(git+slug,icon('git')+'Repo'):(details?'<button class="pill small hollow read-ai">Details</button>':''))+'</article>').join('');
  if($('.read-ai'))$('.read-ai').onclick=()=>story(1);

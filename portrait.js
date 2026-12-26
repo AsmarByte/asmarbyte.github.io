@@ -4,7 +4,7 @@
   const ctx=canvas.getContext('2d'),size=canvas.width;
   const reduce=matchMedia('(prefers-reduced-motion: reduce)'),touch=matchMedia('(hover:none), (pointer:coarse)');
   const cyber=new Image();
-  cyber.src='ahmed-cyber.png';
+  cyber.src='ahmed-cyber.png?v=3';
   function hintText(){hint.textContent=touch.matches?'Tap to reveal':'Hover over me'}
   hintText();touch.addEventListener('change',hintText);
 
@@ -79,7 +79,10 @@
     const b=canvas.getBoundingClientRect();
     dx=(e.clientX-b.left)*size/b.width;dy=(e.clientY-b.top)*size/b.height;
     if(r<1){x=dx;y=dy}
-    dr=194;hero.classList.add('active');resume()
+    // Widen around the eyes and mouth so the full expression is readable.
+    const distance=Math.hypot(dx-size/2,dy-431);
+    dr=194+70*Math.max(0,1-distance/245);
+    hero.classList.add('active');resume()
   }
   function leave(){if(!locked){dr=0;hero.classList.remove('active');resume()}}
   function setLock(v){
